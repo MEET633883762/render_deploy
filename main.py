@@ -37,10 +37,10 @@ if SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY:
 # App
 # -------------------------
 app = FastAPI(title="NutriVision: Food101 + ZeroShot + USDA + HealthConnect Sync")
-
+ALLOWED_ORIGINS = os.get("Allowed_Origins")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://10.0.2.2:5173"],  # add emulator access
+    allow_origins=[o.strip() for o in ALLOWED_ORIGINS],  # add emulator access
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -276,5 +276,6 @@ def hc_meals(
             "carbs_g": float(r.get("carbs_g") or 0),
             "fat_g": float(r.get("fat_g") or 0),
         })
+
 
     return {"ok": True, "count": len(meals_out), "meals": meals_out}
